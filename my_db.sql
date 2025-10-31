@@ -63,9 +63,9 @@ INSERT talons(doctor_num, oms_num, visit_time)
     VALUE (3, 45320544731, '2023-08-19 00:00'),
             (1, 48324544531, '2023-08-21 00:00'),
             (3, 78327844534, '2023-08-22 00:00'),
-            (2, 3224584531, '2023-08-17 00:00'),
+            (2, 3224584531, '2024-08-17 00:00'),
             (1, 36327844534, '2023-08-18 00:00'),
-            (1, 48324544531, '2023-08-18 00:00');
+            (1, 48324544531, '2024-08-18 00:00');
 UPDATE doctors
     SET spec = 'невролог'
     WHERE doctor_num = 2;
@@ -103,4 +103,57 @@ UPDATE talons
     SET talons.visit_amount = visit_amount * 0.9
     WHERE doctor_num = 3;
 #
+SELECT * FROM patients
+    ORDER BY sex;
 
+SELECT spec FROM doctors
+    ORDER BY spec;
+
+SELECT * FROM patients
+    ORDER BY birth_date DESC
+    LIMIT 3;
+
+SELECT * FROM doctors
+    LIMIT 2;
+
+SELECT AVG(talons.visit_amount) AS avg_amount
+    FROM talons;
+
+SELECT MAX(doctors.cabinet_num) AS max_cabinet
+    FROM doctors;
+
+SELECT COUNT(doctors.doctor_name) AS count_docs
+    FROM doctors;
+
+SELECT SUM(talons.visit_amount) AS  sum_amount_2023
+    FROM talons
+    WHERE YEAR(visit_time) = 2023;
+
+SELECT talons.doctor_num, SUM(talons.visit_amount)
+        FROM talons
+        GROUP BY  doctor_num;
+
+SELECT doctors.spec, COUNT(*) AS count_docs
+    FROM doctors
+    GROUP BY spec;
+
+SELECT talons.oms_num, SUM(talons.visit_amount) AS sum_visit
+    FROM talons
+    GROUP BY oms_num;
+
+SELECT sex, COUNT(*) AS count_pacient
+    FROM patients
+    WHERE year(birth_date) > 1970
+    GROUP BY sex;
+
+SELECT talons.doctor_num, SUM(talons.visit_amount) AS sum_amount
+    FROM talons
+    GROUP BY doctor_num
+    HAVING SUM(talons.visit_amount) > 2000;
+
+SELECT talons.doctor_num
+    FROM talons
+    GROUP BY doctor_num
+    HAVING count(doctor_num) > 1;
+
+CREATE DATABASE IF NOT EXISTS library;
